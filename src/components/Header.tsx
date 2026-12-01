@@ -1,5 +1,4 @@
 import React from 'react';
-import { Search } from 'lucide-react';
 import { CollectionId } from '../data/catalog';
 
 export type NavTarget =
@@ -27,7 +26,6 @@ export const Header: React.FC<HeaderProps> = ({
   isScrolled,
   authenticatedPhone,
   onNavigate,
-  onOpenSearch,
   onOpenLogin,
 }) => {
   const handleLogoClick = () => {
@@ -46,28 +44,19 @@ export const Header: React.FC<HeaderProps> = ({
     >
       {/* Main Header Row */}
       <div className="max-w-[1440px] mx-auto px-4 sm:px-8 lg:px-12 h-[56px] lg:h-[68px] grid grid-cols-3 items-center">
-        {/* Left: Emblem Logo (Mobile) / Search (Desktop) */}
+        {/* Left: Brand Eye Emblem Logo */}
         <div className="flex items-center justify-start">
           <button
             type="button"
             onClick={handleLogoClick}
-            aria-label="Log in with phone number"
-            className="lg:hidden min-h-[44px] min-w-[44px] -ml-2 flex items-center justify-center text-white/90 hover:opacity-85 transition-opacity"
+            aria-label={authenticatedPhone ? `Signed in as ${authenticatedPhone}` : 'Log in with phone number'}
+            className="min-h-[44px] min-w-[44px] -ml-2 flex items-center justify-center text-white/90 hover:opacity-85 transition-opacity focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-[#B69A68]"
           >
             <img
               src="/assets/aistudio/Bold_Geometric_Eye_Emblem_592a0176.webp"
-              alt="EYEFY emblem"
-              className="w-7 h-7 object-contain invert contrast-200 mix-blend-screen pointer-events-none"
+              alt="EYEFY logo"
+              className="w-7 h-7 lg:w-8 lg:h-8 object-contain invert contrast-200 mix-blend-screen pointer-events-none"
             />
-          </button>
-
-          <button
-            type="button"
-            onClick={onOpenSearch}
-            className="hidden lg:inline-flex items-center gap-2.5 text-[11px] tracking-[0.18em] uppercase text-white/90 hover:text-[#D6C2A0] transition-colors whitespace-nowrap shrink-0 py-2 focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-[#B69A68]"
-          >
-            <Search className="w-4 h-4" strokeWidth={1.4} />
-            <span>SEARCH</span>
           </button>
         </div>
 
